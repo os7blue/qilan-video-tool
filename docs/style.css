@@ -1,0 +1,86 @@
+:root{color-scheme:light;--ink:#172242;--blue:#244fb1;--line:#d9dfea;background:#f7f8fb;color:var(--ink);font:16px/1.65 "Source Sans 3","Microsoft YaHei",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header,main,footer{width:min(1200px,92%);margin:auto}header,footer,nav,.links{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{min-height:76px;border-bottom:1px solid var(--line)}a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #e28b32;outline-offset:4px}.brand{font-weight:750;color:var(--ink);text-decoration:none}.intro{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);align-items:center;gap:6%;padding:70px 0 58px}.intro h1{font-size:48px;line-height:1.14;letter-spacing:0;margin:0 0 20px}.intro p,#downloads>p{color:#455675}.primary{display:inline-block;background:var(--blue);color:white;border-radius:8px;padding:10px 20px;text-decoration:none;font-weight:650;margin-top:6px}.intro figure{margin:0}.intro img{display:block;width:100%;height:auto;border-radius:5px}.intro figcaption{color:#40547c;font-size:.85rem;margin-top:10px}#downloads{padding:44px 0}h2{line-height:1.35}.downloads{list-style:none;margin:20px 0;padding:0}.downloads li{display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid var(--line);gap:16px;padding:12px 16px}.downloads a:first-child{flex:1;display:flex;align-items:center;justify-content:space-between;text-decoration:none}.downloads a:first-child span{font-size:.92rem}.links{justify-content:flex-start}footer{border-top:1px solid var(--line);padding:20px 0 36px}.guide{max-width:900px;padding-block:26px}.guide table{border-collapse:collapse;width:100%}.guide td,.guide th{border:1px solid var(--line);padding:8px;text-align:left}.guide pre{white-space:pre-wrap;overflow-wrap:anywhere}.guide details{padding:14px 0;border-bottom:1px solid var(--line)}.guide summary{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.guide code{overflow-wrap:anywhere}@media(max-width:760px){.intro{grid-template-columns:1fr}.intro{padding:34px 0;gap:24px}.intro h1 br{display:none}.downloads li{padding:12px 6px}.guide table{font-size:.87rem}nav,.links{gap:12px}footer{align-items:flex-start}}
+
+.brand,.section-title{display:flex;align-items:center;gap:12px}
+.intro .backup{margin:18px 0 0;color:#6b4e25;font-size:.9rem}
+.actions { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 18px; }
+#features .section-title { justify-content:space-between; flex-wrap:wrap; margin-bottom:16px; }
+.workflow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:48px; counter-reset:step; }
+.workflow article { padding:24px 0; border-top:1px solid var(--line); counter-increment:step; }
+.workflow h3 { display:flex; align-items:baseline; gap:12px; font-size:20px; line-height:1.5; margin:0; }
+.workflow h3::before { content:counter(step,decimal-leading-zero); color:var(--blue); font:600 15px ui-monospace,monospace; }
+.workflow p { margin:10px 0; color:#455675; }
+.workflow .example { color:#146550; font-size:15px; overflow-wrap:anywhere; }
+.workflow summary { width:fit-content; cursor:pointer; color:var(--blue); font-weight:600; }
+.workflow details[open] { padding-bottom:4px; }
+#changes { padding:24px 0; border-block:1px solid var(--line); }
+#changes h2 { margin:0; }
+#changes ul { margin:10px 0 0; padding-left:1.3em; color:#455675; }
+#changes li + li { margin-top:6px; }
+@media (max-width:760px) {
+  .workflow { grid-template-columns:1fr; }
+  .workflow article { padding:18px 0; }
+  .workflow h3 { font-size:18px; gap:8px; }
+  header nav { gap:8px; font-size:14px; }
+}
+.section-title h2{margin:0}.section-title span{font:600 .9rem ui-monospace,monospace;color:#435672}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.downloads li{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.downloads li:hover{border-color:#758cb7}
+.downloads a:first-child{color:var(--ink)}.downloads a:first-child span{color:var(--blue)}
+.downloads a:last-child{font-size:.85rem;border-left:1px solid var(--line);padding-left:14px}
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line);padding:30px 0 44px}
+.details-grid p{max-width:52ch}.details-grid h2{margin-top:0}
+@media(max-width:760px){.downloads,.details-grid{grid-template-columns:1fr}.details-grid{gap:22px}.downloads li{padding:12px}}
+.verification{padding:12px 16px;background:white;border:1px solid var(--line);border-radius:12px}
+.verification summary{cursor:pointer;color:var(--blue);font-weight:650}
+.verification + .verification{margin-top:12px}
+.verification pre{overflow-x:auto}.verification code{overflow-wrap:anywhere}
+
+#support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 44px);
+  margin: 0 0 36px;
+  background: #fff8e9;
+  border: 1px solid #efdfb9;
+  border-radius: 14px;
+  scroll-margin-top: 20px;
+}
+#support h2 { margin: 0 0 14px; }
+#support p { max-width: 48ch; margin: 8px 0; }
+.support-code { flex: none; text-align: center; font-size: .9rem; }
+.support-code span {
+  display: block;
+  width: 216px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 0 auto 8px;
+}
+/* Show a 640px square around the code while keeping the original available. */
+.support-code img { display: block; width: 200%; height: auto; transform: translate(-25%, -11.5%); }
+@media (max-width: 640px) {
+  #support { flex-direction: column; gap: 12px; }
+}
+
+html { scroll-padding-top: 90px; }
+header { position: sticky; top: 0; z-index: 2; background: #f7f8fb; }
+header nav { margin-left: auto; }
+header a { text-decoration: none; }
+.downloads li, .verification, #support { border-radius: 8px; }
+#support { scroll-margin-top: 0; }
+@media (max-width: 1060px) {
+  .intro h1 { font-size: 36px; }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 108px; }
+  header { gap: 4px 12px; padding: 4px 0 10px; }
+  header nav { order: 3; width: 100%; }
+  .intro h1 { font-size: 32px; }
+  .downloads li { gap: 8px; font-size: .88rem; }
+  .downloads a:first-child { gap: 6px; }
+  .downloads a:last-child { flex: none; padding-left: 8px; }
+  .guide td, .guide th { overflow-wrap: anywhere; padding: 5px; }
+}

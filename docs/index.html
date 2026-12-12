@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143782">
+<meta name="description" content="柒蓝视频工具箱，在本机整理相机原片、比较 LUT 和导出调色副本。">
+<title>柒蓝视频工具箱 · 桌面下载</title>
+<link rel="icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<header>
+  <a class="brand" href="./"><img src="./icon.png" width="36" height="36" alt="">柒蓝视频工具箱</a>
+  <nav aria-label="主导航"><a href="#features">全部功能</a><a href="#changes">本版更新</a><a href="./guide.html">使用指南</a><a href="#downloads">下载</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>柒蓝视频工具箱</h1>
+      <p>按 Log 模式整理相机原片，在同一帧对比两套 LUT，再批量导出调色视频。素材在本机处理，不必上传。</p>
+      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.4.1 ↓</a><a href="#features">浏览全部功能</a></div>
+      <p class="backup">操作前，请先备份原始文件。</p>
+    </div>
+    <figure><img src="./workspace.webp" alt="素材工作区，左侧为素材列表，右侧为批量整理与导出设置" width="1180" height="760"><figcaption>素材工作区 · 列表视图</figcaption></figure>
+  </section>
+  <section id="features" aria-labelledby="features-title">
+    <div class="section-title"><h2 id="features-title">桌面版全部功能</h2><a href="./guide.html">查看使用指南 →</a></div>
+    <div class="workflow">
+      <article>
+        <h3>扫描素材，识别色彩模式</h3>
+        <p>扫描 MP4、MOV 和子目录，切换列表或卡片视图。按色彩模式筛选和批量勾选，查看缩略图、拍摄曲线、文件路径和视频参数。</p>
+        <details><summary>可识别的 28 种色彩模式</summary>
+          <p>D-Log、D-Log2、D-Log M、S-Log、S-Log2、S-Log3、Canon Log、Canon Log 2、Canon Log 3、V-Log、V-Log L、F-Log、F-Log2、F-Log2 C、N-Log、Apple Log、Apple Log 2、ARRI LogC、ARRI LogC3、ARRI LogC4、Log3G10、Log3G12、Blackmagic Film、Blackmagic Film Gen 5、GP-Log、L-Log、OM-Log400、I-Log。</p>
+          <p>识别依赖文件内的元数据。未识别的素材仍可预览、指定 LUT 和导出。也可重新读取缩略图或打开素材所在目录。</p>
+        </details>
+      </article>
+      <article>
+        <h3>批量改名，或保留原片做副本</h3>
+        <p>先预览目标文件名，再原地改名或复制到指定目录。副本可保留原名，也可以加上 Log 标识。遇到同名文件会提示冲突，不覆盖已有文件。</p>
+        <p class="example"><code>clip.MOV</code> → <code>clip-SLOG3.MOV</code></p>
+      </article>
+      <article>
+        <h3>管理 LUT 库，按镜头分配调色</h3>
+        <p>批量导入 1D、3D 格式的 .cube 文件，识别重复项、重命名或移除。可逐条指定 LUT，也可一次应用到选中素材，或清除关联。</p>
+        <details><summary>跨设备迁移 LUT 库</summary><p>导出 .dloglut 库文件，在另一台电脑上导入。素材关联不随库迁移。新打开目录时默认无 LUT，刷新当前目录保留已有选择。</p></details>
+      </article>
+      <article>
+        <h3>同帧预览，对比两套调色</h3>
+        <p>直接打开单条视频或从列表进入播放器。单画面看细节，左右同帧对照原片与调色效果，也可两侧分别选择不同 LUT。</p>
+        <details><summary>播放控制与预览清晰度</summary><p>拖动时间轴、快进或后退 5 秒，调节音量、静音、切换全屏。支持 0.5×、1×、1.5×、2× 播放。预览可选自动、原画、360p、540p、720p、1080p，不改变导出尺寸。</p></details>
+      </article>
+      <article>
+        <h3>导出调色副本，自选画质和音频</h3>
+        <p>单条或批量导出，每条视频使用各自的 LUT，保留原片。参数可跟随原片，也可调整编码、高度、帧率、像素格式、码率和音频。</p>
+        <p class="example"><code>clip.MOV</code> → <code>clip_LUT.mov</code></p>
+        <details><summary>编码与输出规格</summary><p>支持 H.264、H.265、MPEG-4 和 ProRes（仅 MOV）。可选 720p、1080p、2160p，24、25、30、50、60 fps 及 23.976、29.97、59.94 fps。可选 8 位或 10 位 4:2:0，实际可用组合取决于编码器。</p><p>音轨可直接复制、转为 AAC 或移除。可一键恢复原片参数。</p></details>
+      </article>
+      <article>
+        <h3>并行处理，查看每条任务的结果</h3>
+        <p>同时导出 1 至 8 个任务，自动尝试 GPU 加速或指定只用 CPU。查看进度、编码方式和失败原因，随时停止导出，完成后打开输出目录。</p>
+        <details><summary>硬件加速与媒体工具</summary><p>根据设备、驱动和输出格式尝试硬件编码和 OpenCL 调色，不可用时回退到软件处理。桌面版自带 FFmpeg 和 ffprobe，可查看版本、指定其他程序路径并重新检测。</p></details>
+      </article>
+    </div>
+  </section>
+  <section id="changes" aria-label="本版更新">
+    <h2>v0.4.1 更新</h2>
+    <ul>
+      <li>Windows 一键安装，可切换语言、自选安装目录、创建桌面快捷方式，完成后直接启动。</li>
+      <li>桌面界面可切换简体中文和 English，内置教程、备份提醒、用户协议、检测报告入口和开源声明。</li>
+      <li>复制和导出前检查目标目录。若存储卡只读，可改选可写位置保存副本。<a href="./guide.html#access">查看权限处理方法</a></li>
+      <li>新增 Linux ARM64 便携版。六个桌面包均可核对文件校验值、清单签名和检测报告。</li>
+    </ul>
+  </section>
+  <section id="downloads">
+    <div class="section-title"><h2>选择桌面版本</h2><span>v0.4.1</span></div>
+    <p>Windows 可安装或解压使用。Mac 请在「关于本机」查看芯片类型。Linux 支持 AMD64 和 ARM64，预览需要 GTK、GStreamer 及相应解码插件。</p>
+    <ul class="downloads"><li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-Windows-x64-setup.exe"><strong>Windows x64 安装版</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#windows-setup" aria-label="Windows x64 安装版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-Windows-x64-portable.zip"><strong>Windows x64 便携版</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#windows-portable" aria-label="Windows x64 便携版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-macOS-arm64.zip"><strong>macOS Apple 芯片</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#mac-arm64" aria-label="macOS Apple 芯片 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-macOS-amd64.zip"><strong>macOS Intel</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#mac-amd64" aria-label="macOS Intel 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-Linux-arm64.zip"><strong>Linux ARM64 便携版</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#linux-arm64" aria-label="Linux ARM64 便携版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.4.1/Qilan-Linux-amd64.zip"><strong>Linux x86-64 便携版</strong><span>下载</span></a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html#linux-amd64" aria-label="Linux x86-64 便携版 检测报告">检测报告</a></li></ul>
+    <p class="links"><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.4.1">本版发布说明 ↗</a><a href="./guide.html#access">安装与权限问题</a><a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/SHA256SUMS.txt" download>SHA-256 校验清单</a></p>
+    <p>Windows 安装版和便携版均未做 Authenticode 签名，首次运行可能出现 SmartScreen 提醒。macOS 两个版本使用临时签名，未经 Apple 公证，首次打开可能受到系统限制。</p>
+    <details class="verification" id="scan-method" open><summary>我们如何检测发行文件</summary>
+      <p>我们用 SHA-256 匹配 VirusTotal 报告，分别核对六个下载包、Windows 两版共用的主程序及安装版卸载器。整包结果不能代替包内程序的结果。检测不涉及你的素材或 LUT。</p>
+      <p><strong>发布门槛：</strong>每个文件至少有 90% 的有效厂商未报风险，且没有明确威胁。同一厂商只计一票，任一引擎报恶意或可疑就算风险票。超时、失败和不支持的结果不计入分母。</p>
+      <p><strong>机器学习告警：</strong>仅凭这类告警判定威胁时，须有超过半数有效厂商报告同一完整标签。不同标签不相加，正好一半不算过半。未过半仍计风险票，其他明确威胁证据仍会阻止发布。</p>
+      <p>其余告警会披露并跟进。通过不代表告警已确认为误报。<a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/checks.html">查看各文件的检测结果和校验值</a></p>
+      <p><strong>请自行判断风险。</strong>第三方检测是发布者自愿提供的额外参考，不构成持续检测的承诺或安全保证。下载、安装和运行前，请结合文件来源、校验结果和设备安全提示作出决定。</p>
+    </details>
+    <details class="verification"><summary>用作者公钥验证下载文件</summary>
+      <p>下载本版本的 <a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/os7blue-release.asc">作者公钥</a>、<a href="./releases/c5cde2b3a86e7bb9b6a776a23707feb44d40b952/SHA256SUMS.txt.asc">GPG 分离签名</a>和上面的 SHA-256 清单。首次使用时，请与此前保存或从另一可信渠道取得的完整指纹核对。</p>
+      <p>os7blue 发布公钥指纹 <code>6248172C55BDE78BC880436C01BC9896EEC7AC35</code></p>
+      <p>安装 GnuPG 后，在下载目录查看公钥指纹。核对一致后导入公钥并验证清单。</p>
+      <pre>gpg --show-keys --fingerprint os7blue-release.asc
+gpg --import os7blue-release.asc
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</pre>
+      <p>确认签名有效且签名者指纹一致后，用下列命令计算下载包的 SHA-256，把“文件名”替换成实际名称，与清单中同名文件的值核对。</p>
+      <ul><li>Windows PowerShell · <code>Get-FileHash -Algorithm SHA256 "文件名"</code></li><li>macOS · <code>shasum -a 256 "文件名"</code></li><li>Linux · <code>sha256sum "文件名"</code></li></ul>
+    </details>
+  </section>
+  <section class="details-grid">
+    <article id="technology"><h2>技术栈</h2><p>工具箱使用 Go 开发，桌面界面采用 MyGo。视频预览使用系统解码器，ffprobe 读取素材参数，FFmpeg 负责调色导出。</p><a href="./open-source.html">第三方组件及许可 →</a></article>
+    <article><h2>作者声明</h2><p>本软件由个人独立开发，所有功能免费，无广告、无付费解锁。赞赏完全自愿，不附带额外权益。工具箱自研部分的源代码暂不公开，待取得计算机软件著作权登记证书后再公开。第三方组件遵循各自许可证。</p></article>
+  </section>
+  <section id="support" aria-labelledby="support-title">
+    <div>
+      <h2 id="support-title">请作者喝杯咖啡 ☕</h2>
+      <p>如果柒蓝帮你省了时间，欢迎用微信扫码赞赏。你的支持将用于软件维护、开发和代码签名等开支。</p>
+      <p>金额随意，所有功能都可以免费使用。谢谢你的支持！</p>
+    </div>
+    <a class="support-code" href="./wechat-support.png" target="_blank" rel="noopener" aria-label="在新标签页查看微信赞赏码原图">
+      <span><img src="./wechat-support.png" width="1280" height="1280" alt="作者的微信赞赏码"></span>
+      微信赞赏 · 查看原图
+    </a>
+  </section>
+</main>
+<footer><nav aria-label="页尾导航"><a href="./terms.txt" target="_blank" rel="noopener">用户协议</a><a href="./guide.html">使用指南</a></nav><span>Powered by <a href="./">os7blue</a></span></footer>
+</html>
