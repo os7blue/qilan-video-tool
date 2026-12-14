@@ -1,0 +1,6 @@
+b69d544f28fac29926e7abb7f2642c53  Qilan-Windows-x64-setup.exe
+ca1cb0cb8dda3ebd630abd2a7e125695  Qilan-Windows-x64-portable.zip
+85672328a62b50cb47c8ee20f3e83594  Qilan-macOS-arm64.zip
+65da4691435aa502f48865f066fd3d59  Qilan-macOS-amd64.zip
+8fccd4fde460569a9d1bb5d138265206  Qilan-Linux-arm64.zip
+a1aa2c7c6c35274b01934b60f879de83  Qilan-Linux-amd64.zip
