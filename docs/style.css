@@ -36,6 +36,20 @@
 .verification + .verification{margin-top:12px}
 .verification pre{overflow-x:auto}.verification code{overflow-wrap:anywhere}
 
+#update-result:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+#update-result h2 { margin: 0; font-size: 24px; }
+#update-result p { margin: 6px 0 0; color: #455675; overflow-wrap: anywhere; }
+#update-result .actions[hidden] { display: none; }
+#update-result .primary { margin: 0; }
+
 #support {
   display: flex;
   align-items: center;
