@@ -1,8 +1,30 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使用指南 · 柒蓝视频工具箱</title><link rel="stylesheet" href="./style.css">
-<header><a class="brand" href="./">柒蓝视频工具箱</a><nav><a href="./#downloads">返回下载</a></nav></header>
-<main class="guide"><h1>柒蓝视频工具箱 v0.6.0 使用指南</h1>
+<header>
+  <a class="brand" href="./"><img src="./icon.png" width="32" height="32" alt="">柒蓝视频工具箱</a>
+  <nav aria-label="主导航">
+    <a href="./#overview">概览</a><a href="./#changes">本版更新</a><a href="./#features">全部功能</a><a href="./guide.html" aria-current="page">使用指南</a>
+  </nav>
+  <a class="primary" href="./#downloads">下载</a>
+</header>
+<main class="guide">
+<aside>
+  <details open>
+    <summary>使用指南</summary>
+    <nav aria-label="按任务查看指南">
+      <a href="#access">安装与首次打开</a>
+      <a href="#import">导入与筛选</a>
+      <a href="#organize">整理 Log 素材</a>
+      <a href="#lut">对比与应用 LUT</a>
+      <a href="#video">视频转码</a>
+      <a href="#audio">音频转码</a>
+      <a href="#tasks">任务中心</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </details>
+</aside>
+<article>
+<h1>使用指南 <span class="tag">v0.6.0</span></h1>
 <p>先备份原片，再按目标选择工作区。只换视频格式用「视频转码」，需要把 LUT 效果写入副本时用「应用 LUT」。</p>
-<nav class="links" aria-label="按任务查看指南"><a href="#organize">整理 Log 素材</a><a href="#lut">应用 LUT</a><a href="#video">视频转码</a><a href="#audio">音频转码</a><a href="#tasks">任务中心</a></nav>
 <h2 id="access">安装与首次打开</h2>
 <table>
 <thead>
@@ -27,7 +49,7 @@
 <p>在主窗口点击「检测报告」，或打开包内「安全检测报告.html」，可查看所下载版本的校验值和检测记录。</p>
 <p>首次使用、升级版本或协议更新后，需阅读并同意用户协议。将正文滚动到底，在输入框输入「我已阅读并同意」，点击「同意并进入」。确认记录仅保存在本机。</p>
 <p>工作区底部显示当前版本。点击「检查更新」后，系统浏览器打开官网，在网页中比较版本。工具箱不在后台检查更新，也不会自动下载或安装。</p>
-<h2>一次导入，按任务筛选</h2>
+<h2 id="import">一次导入，按任务筛选</h2>
 <p>点「选择文件」添加一条或多条素材，或在「选择文件夹」前决定是否包含子目录。也可以直接拖入文件或文件夹。重复路径只保留一条，刷新只检查已导入的文件。</p>
 <p>在「全部素材」勾选后，点右侧工具可带着可用的选中项进入。直接切换导航则保留各工具自己的勾选、排序和输出目录。批量操作只处理当前列表中符合条件的选中项，行内操作只处理对应文件。</p>
 <p>点行内「×」移除一条，或用「移除选中」移除多条。确认「清空素材池」会清空所有工具的列表，不删除磁盘文件。再次导入或移除前，可点「撤销移除」恢复最近一次移除的素材。</p>
@@ -67,7 +89,7 @@
 </ol>
 <h2 id="tasks">任务中心：查看最近一批结果</h2>
 <p>在「任务中心」逐条查看进度、结果和失败原因。若提示缺少音轨，请先确认源视频有声音；若提示文件重名，请换一个输出目录再处理失败的素材。</p>
-<h2>常见问题</h2>
+<h2 id="faq">常见问题</h2>
 <table>
 <thead>
 <tr>
@@ -94,4 +116,27 @@
 </tr>
 </tbody>
 </table>
-</main></html>
+</article>
+</main>
+<script>
+  const menu = document.querySelector("aside details");
+  const narrow = matchMedia("(max-width: 760px)");
+  const syncMenu = () => { menu.open = !narrow.matches; };
+  syncMenu();
+  narrow.addEventListener("change", syncMenu);
+  const links = menu.querySelectorAll("a");
+  for (const link of links) link.addEventListener("click", syncMenu);
+  function highlightSection() {
+    let active = links[0];
+    for (const link of links) {
+      if (document.querySelector(link.hash).getBoundingClientRect().top <= 160) active = link;
+    }
+    for (const link of links) {
+      if (link === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  highlightSection();
+  window.addEventListener("scroll", highlightSection, {passive: true});
+</script>
+</html>

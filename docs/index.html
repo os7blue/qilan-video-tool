@@ -2,16 +2,41 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#143782">
+<meta name="theme-color" content="#165dff">
 <meta name="description" content="柒蓝视频工具箱，在本机整理 Log 素材、同帧对比并应用 LUT、单条或批量转码视频和音频。支持 Windows、macOS 和 Linux。">
 <title>柒蓝视频工具箱 · 桌面下载</title>
 <link rel="icon" href="./icon.png">
 <link rel="stylesheet" href="./style.css">
 <header>
-  <a class="brand" href="./"><img src="./icon.png" width="36" height="36" alt="">柒蓝视频工具箱</a>
-  <nav aria-label="主导航"><a href="#features">全部功能</a><a href="#changes">本版更新</a><a href="./guide.html">使用指南</a><a href="#downloads">下载</a></nav>
+  <a class="brand" href="./"><img src="./icon.png" width="32" height="32" alt="">柒蓝视频工具箱</a>
+  <nav aria-label="主导航">
+    <a href="#overview" aria-current="location">概览</a><a href="#changes">本版更新</a><a href="#features">全部功能</a><a href="./guide.html">使用指南</a>
+  </nav>
+  <a class="primary" href="#downloads">下载</a>
 </header>
-<main>
+<!-- Arco Design Vue icons, rendered at build time.
+MIT License
+
+Copyright (c) 2021 Bytedance, Inc. and its affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.-->
+<main class="home">
   <section id="update-result" data-release="v0.6.0" aria-live="polite" hidden>
     <div>
       <h2></h2>
@@ -55,13 +80,26 @@
       window.addEventListener("hashchange", checkVersion);
     })();
   </script>
-  <section class="intro">
-    <div><h1>柒蓝视频工具箱</h1>
-      <p>一次导入，各工具自动筛选素材。整理 Log 素材，同帧对比并应用 LUT，或单条、批量转码视频和音频。素材在本机处理，不必上传。</p>
-      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.6.0 ↓</a><a href="#changes">查看本版更新</a></div>
-      <p class="backup">操作前，请先备份原始文件。</p>
+  <section class="intro" id="overview">
+    <h1>柒蓝视频工具箱</h1>
+    <p>整理 Log 素材、同帧对比 LUT、批量转码视频和音频。<br>全部在本机处理，原片无需上传。</p>
+    <div class="actions">
+      <a class="primary" href="#downloads"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-download" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="m33.072 22.071-9.07 9.071-9.072-9.07M24 5v26m16 4v6H8v-6"></path></svg>下载桌面版</a>
+      <a class="secondary" href="./guide.html"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-book" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M24 13 7 7v28l17 6 17-6V7l-17 6Zm0 0v27.5M29 18l7-2.5M29 25l7-2.5M29 32l7-2.5M19 18l-7-2.5m7 9.5-7-2.5m7 9.5-7-2.5"></path></svg>使用指南</a>
     </div>
-    <figure><img src="./workspace.webp" alt="应用 LUT 工作区，左侧为功能导航，中间为素材列表，右侧为批量设置" width="1278" height="785"><figcaption>素材工作区 · 列表视图</figcaption></figure>
+    <div class="platforms"><a class="tag" href="#changes">v0.6.0</a>Windows · macOS · Linux</div>
+    <figure>
+      <a href="./workspace.webp" aria-label="放大查看素材工作区" id="preview">
+        <img src="./workspace.webp" alt="应用 LUT 工作区，左侧为功能导航，中间为素材列表，右侧为批量设置" width="1278" height="785">
+        <span><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-zoom-in" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M32.607 32.607A14.953 14.953 0 0 0 37 22c0-8.284-6.716-15-15-15-8.284 0-15 6.716-15 15 0 8.284 6.716 15 15 15 4.142 0 7.892-1.679 10.607-4.393Zm0 0L41.5 41.5M29 22H15m7 7V15"></path></svg></span>
+      </a>
+    </figure>
+    <dialog aria-label="素材工作区截图">
+      <form method="dialog"><button aria-label="关闭截图" title="关闭截图"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-close" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M9.857 9.858 24 24m0 0 14.142 14.142M24 24 38.142 9.858M24 24 9.857 38.142"></path></svg></button></form>
+      <div class="preview-scroll" tabindex="0" role="region" aria-label="工作区原图">
+        <img src="./workspace.webp" width="1278" height="785" alt="应用 LUT 工作区大图">
+      </div>
+    </dialog>
   </section>
   <section id="changes" aria-labelledby="changes-title">
     <div class="section-title"><h2 id="changes-title">v0.6.0 更新</h2><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.6.0">完整发布说明 ↗</a></div>
@@ -75,7 +113,7 @@
     <div class="section-title"><h2 id="features-title">桌面版全部功能</h2><a href="./guide.html">查看使用指南 →</a></div>
     <div class="workflow">
       <article>
-        <h3>整理 Log 素材，识别色彩模式</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-scan" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17V7h10m24 10V7H31m10 24v10H31M7 31v10h10M5 24h38"></path></svg>整理 Log 素材，识别色彩模式</h3>
         <p>选择或拖入一个或多个 MP4、MOV，也可选择文件夹，自行决定是否包含子目录。切换列表或卡片视图，按色彩模式筛选，查看缩略图、拍摄曲线、路径和视频参数。</p>
         <details><summary>可识别的 28 种色彩模式</summary>
           <p>D-Log、D-Log2、D-Log M、S-Log、S-Log2、S-Log3、Canon Log、Canon Log 2、Canon Log 3、V-Log、V-Log L、F-Log、F-Log2、F-Log2 C、N-Log、Apple Log、Apple Log 2、ARRI LogC、ARRI LogC3、ARRI LogC4、Log3G10、Log3G12、Blackmagic Film、Blackmagic Film Gen 5、GP-Log、L-Log、OM-Log400、I-Log。</p>
@@ -83,40 +121,40 @@
         </details>
       </article>
       <article>
-        <h3>批量改名，或保留原片做副本</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-edit" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="m30.48 19.038 5.733-5.734a1 1 0 0 0 0-1.414l-5.586-5.586a1 1 0 0 0-1.414 0l-5.734 5.734m7 7L15.763 33.754a1 1 0 0 1-.59.286l-6.048.708a1 1 0 0 1-1.113-1.069l.477-6.31a1 1 0 0 1 .29-.631l14.7-14.7m7 7-7-7M6 42h36"></path></svg>批量改名，或保留原片做副本</h3>
         <p>先预览目标文件名，再原地改名或复制到指定目录。副本可保留原名，也可以加上 Log 标识。遇到同名文件会提示冲突，不覆盖已有文件。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip-SLOG3.MOV</code></p>
       </article>
       <article>
-        <h3>管理 LUT 库，按镜头关联 LUT</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-palette" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M31.813 12.02C29.73 10.459 27.013 10 24 10c-9.78 0-17.708 6.987-17.708 15.042 0 8.054 8.97 14.583 18.75 14.583 5.277 0 2.485-5.318 5.73-8.333 2.767-2.574 10.937-1.563 10.937-6.25 0-2.792-.521-5.209-2.605-7.617"></path><path d="M25.042 25.563 42.23 8.375"></path><circle cx="22.5" cy="17.5" r="2.5" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="20.5" r="2.5" fill="currentColor" stroke="none"></circle><circle cx="14.5" cy="28.5" r="2.5" fill="currentColor" stroke="none"></circle></svg>管理 LUT 库，按镜头关联 LUT</h3>
         <p>导入 1D、3D 格式的 .cube 文件，搜索、筛选和收藏。悬停时在素材上试看当前视频，在库和批量设置中试看内置样片。可逐条指定 LUT，也可一次应用到选中素材，或清除关联。</p>
         <details><summary>跨设备迁移 LUT 库</summary><p>导出 .dloglut 库文件，在另一台电脑上导入。素材关联不随库迁移。新增素材默认无 LUT，刷新列表保留已有选择。</p></details>
       </article>
       <article>
-        <h3>同帧预览，对比两款 LUT</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-play-circle" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M24 42c9.941 0 18-8.059 18-18S33.941 6 24 6 6 14.059 6 24s8.059 18 18 18Z"></path><path d="M19 17v14l12-7-12-7Z"></path></svg>同帧预览，对比两款 LUT</h3>
         <p>直接打开单条视频或从列表进入播放器。单画面看细节，左右同帧对照应用 LUT 前后的画面，也可两侧分别选择不同 LUT。</p>
         <details><summary>播放控制与预览清晰度</summary><p>拖动时间轴、快进或后退 5 秒，调节音量、静音、切换全屏。支持 0.5×、1×、1.5×、2× 播放。预览可选自动、原画、360p、540p、720p、1080p，不改变导出尺寸。</p></details>
       </article>
       <article>
-        <h3>应用 LUT 导出副本，自选画质和音频</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-export" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M31.928 33.072 41 24.002l-9.072-9.072M16.858 24h24M31 41H7V7h24"></path></svg>应用 LUT 导出副本，自选画质和音频</h3>
         <p>单条或批量导出，每条视频使用各自的 LUT，保留原片。参数可跟随原片，也可调整编码、高度、帧率、像素格式、码率和音频。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip_LUT.mov</code></p>
         <details><summary>编码与输出规格</summary><p>支持 H.264、H.265、MPEG-4 和 ProRes（仅 MOV）。可选 720p、1080p、2160p，24、25、30、50、60 fps 及 23.976、29.97、59.94 fps。可选 8 位或 10 位 4:2:0，实际可用组合取决于编码器。</p><p>音轨可直接复制、转为 AAC 或移除。可一键恢复原片参数。</p></details>
       </article>
       <article>
-        <h3>视频转码，转换格式不套用 LUT</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-swap" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M5 17h35.586c.89 0 1.337-1.077.707-1.707L33 7M43 31H7.414c-.89 0-1.337 1.077-.707 1.707L15 41"></path></svg>视频转码，转换格式不套用 LUT</h3>
         <p>单条或批量转为 MP4、MOV、MKV、WebM 等格式，按需要选择编码、帧率和画面高度。普通转码不应用素材关联的 LUT，也不会清除关联。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip_video.mp4</code></p>
         <a href="./guide.html#video">查看视频转码步骤 →</a>
       </article>
       <article>
-        <h3>音频转码，提取视频音轨</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-music" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M15 37a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm0 0V18.5M41 37a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm0 0V16.5m-26 2V9.926a1 1 0 0 1 .923-.997l24-1.846A1 1 0 0 1 41 8.08v8.42m-26 2 26-2"></path></svg>音频转码，提取视频音轨</h3>
         <p>自动列出音频文件和有声视频。单条或批量转为 MP3、M4A、WAV、FLAC 等格式，视频只提取第一条音轨。可调整采样率，部分格式可选码率。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip_audio.wav</code></p>
         <a href="./guide.html#audio">查看音频转码步骤 →</a>
       </article>
       <article>
-        <h3>任务中心，逐条查看导出结果</h3>
+        <h3><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" class="arco-icon arco-icon-list" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M13 24h30M5 12h4m4 24h30M13 12h30M5 24h4M5 36h4"></path></svg>任务中心，逐条查看导出结果</h3>
         <p>同时导出 1 至 8 个任务，自动尝试 GPU 加速或指定只用 CPU。在任务中心查看最近一批的进度、编码方式和结果。可随时停止，已完成的文件会保留。</p>
         <details><summary>硬件加速与媒体工具</summary><p>根据设备、驱动和输出格式尝试硬件编解码和 OpenCL 加速应用 LUT，不可用时回退到软件处理。桌面版自带 FFmpeg 和 ffprobe，可查看版本、指定其他程序路径并重新检测。</p></details>
       </article>
@@ -125,12 +163,19 @@
   <section id="downloads">
     <div class="section-title"><h2>选择桌面版本</h2><span>v0.6.0</span></div>
     <p>Windows 可安装或解压使用。Mac 请在「关于本机」查看芯片类型。Linux 支持 AMD64 和 ARM64，预览需要 GTK、GStreamer 及相应解码插件。</p>
-    <ul class="downloads"><li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-setup.exe"><strong>Windows x64 安装版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-setup" aria-label="Windows x64 安装版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-portable.zip"><strong>Windows x64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-portable" aria-label="Windows x64 便携版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-arm64.zip"><strong>macOS Apple 芯片</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-arm64" aria-label="macOS Apple 芯片 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-amd64.zip"><strong>macOS Intel</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-amd64" aria-label="macOS Intel 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-arm64.zip"><strong>Linux ARM64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-arm64" aria-label="Linux ARM64 便携版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-amd64.zip"><strong>Linux x86-64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-amd64" aria-label="Linux x86-64 便携版 检测报告">检测报告</a></li></ul>
+    <div class="platform-filter" role="group" aria-label="按操作系统筛选" hidden>
+      <button data-os="all" aria-pressed="true">全部</button>
+      <button data-os="windows" aria-pressed="false">Windows</button>
+      <button data-os="darwin" aria-pressed="false">macOS</button>
+      <button data-os="linux" aria-pressed="false">Linux</button>
+    </div>
+    <ul class="downloads"><li data-os="windows"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-setup.exe"><strong>Windows x64 安装版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-setup" aria-label="Windows x64 安装版 检测报告">检测报告</a></li>
+<li data-os="windows"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-portable.zip"><strong>Windows x64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-portable" aria-label="Windows x64 便携版 检测报告">检测报告</a></li>
+<li data-os="darwin"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-arm64.zip"><strong>macOS Apple 芯片</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-arm64" aria-label="macOS Apple 芯片 检测报告">检测报告</a></li>
+<li data-os="darwin"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-amd64.zip"><strong>macOS Intel</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-amd64" aria-label="macOS Intel 检测报告">检测报告</a></li>
+<li data-os="linux"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-arm64.zip"><strong>Linux ARM64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-arm64" aria-label="Linux ARM64 便携版 检测报告">检测报告</a></li>
+<li data-os="linux"><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-amd64.zip"><strong>Linux x86-64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-amd64" aria-label="Linux x86-64 便携版 检测报告">检测报告</a></li></ul>
+    <p class="backup">操作前，请先备份原始文件。</p>
     <p class="links"><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.6.0">本版发布说明 ↗</a><a href="./guide.html#access">安装与权限问题</a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/SHA256SUMS.txt" download>SHA-256 校验清单</a></p>
     <p>Windows 安装版和便携版均未做 Authenticode 签名，首次运行可能出现 SmartScreen 提醒。macOS 两个版本使用临时签名，未经 Apple 公证，首次打开可能受到系统限制。</p>
     <details class="verification" id="scan-method" open><summary>我们如何检测发行文件</summary>
@@ -157,7 +202,7 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</pre>
   </section>
   <section id="support" aria-labelledby="support-title">
     <div>
-      <h2 id="support-title">请作者喝杯咖啡 ☕</h2>
+      <h2 id="support-title">请作者喝杯咖啡</h2>
       <p>如果柒蓝帮你省了时间，欢迎用微信扫码赞赏。你的支持将用于软件维护、开发和代码签名等开支。</p>
       <p>金额随意，所有功能都可以免费使用。谢谢你的支持！</p>
     </div>
@@ -168,4 +213,49 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</pre>
   </section>
 </main>
 <footer><nav aria-label="页尾导航"><a href="./terms.txt" target="_blank" rel="noopener">用户协议</a><a href="./guide.html">使用指南</a></nav><span>Powered by <a href="./">os7blue</a></span></footer>
+<script>
+  const preview = document.querySelector(".intro dialog");
+  if (preview.showModal) {
+    document.querySelector("#preview").addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.showModal();
+      const viewport = preview.querySelector(".preview-scroll");
+      viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2);
+      viewport.scrollTop = 0;
+    });
+    preview.addEventListener("click", event => {
+      if (event.target === preview) preview.close();
+    });
+  }
+
+  const filter = document.querySelector(".platform-filter");
+  const packages = document.querySelectorAll(".downloads li[data-os]");
+  if (packages.length) {
+    filter.hidden = false;
+    filter.addEventListener("click", event => {
+      const choice = event.target.closest("button");
+      if (!choice) return;
+      for (const button of filter.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button === choice));
+      }
+      for (const item of packages) {
+        item.hidden = choice.dataset.os !== "all" && item.dataset.os !== choice.dataset.os;
+      }
+    });
+  }
+  const links = document.querySelectorAll("header a[href^='#']");
+  function highlightSection() {
+    let active = links[0];
+    for (const link of links) {
+      if (document.querySelector(link.hash).getBoundingClientRect().top <= 120) active = link;
+    }
+    for (const link of links) {
+      if (link === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  highlightSection();
+  window.addEventListener("scroll", highlightSection, {passive: true});
+</script>
 </html>
