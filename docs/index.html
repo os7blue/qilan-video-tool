@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#143782">
-<meta name="description" content="柒蓝视频工具箱，在本机整理相机原片、比较 LUT 和应用 LUT 导出副本。">
+<meta name="description" content="柒蓝视频工具箱，在本机整理 Log 素材、同帧对比并应用 LUT、单条或批量转码视频和音频。支持 Windows、macOS 和 Linux。">
 <title>柒蓝视频工具箱 · 桌面下载</title>
 <link rel="icon" href="./icon.png">
 <link rel="stylesheet" href="./style.css">
@@ -57,18 +57,26 @@
   </script>
   <section class="intro">
     <div><h1>柒蓝视频工具箱</h1>
-      <p>按 Log 模式整理相机原片，在同一帧对比两套 LUT，再批量应用 LUT 导出副本。素材在本机处理，不必上传。</p>
-      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.5.0 ↓</a><a href="#features">浏览全部功能</a></div>
+      <p>整理 Log 素材，悬停试看 LUT 效果，同帧对比后导出副本。也能单条或批量转码视频、提取音轨和转换音频。素材在本机处理，不必上传。</p>
+      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.5.0 ↓</a><a href="#changes">查看本版更新</a></div>
       <p class="backup">操作前，请先备份原始文件。</p>
     </div>
     <figure><img src="./workspace.webp" alt="应用 LUT 工作区，左侧为功能导航，中间为素材列表，右侧为批量设置" width="1278" height="785"><figcaption>素材工作区 · 列表视图</figcaption></figure>
+  </section>
+  <section id="changes" aria-labelledby="changes-title">
+    <div class="section-title"><h2 id="changes-title">v0.5.0 更新</h2><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.5.0">完整发布说明 ↗</a></div>
+    <ul><li>新增「视频转码」和「音频转码」。单条或批量生成 MP4、MOV 视频，或将音频文件和视频第一条音轨转为 M4A、FLAC、WAV。普通转码不套用 LUT。</li>
+<li>工作区支持多选文件、选择文件夹或拖入素材。追加时按路径去重，刷新仅检查列表内素材，移除不会删除磁盘文件。</li>
+<li>LUT 库改为独立页面，支持效果缩略图、搜索、类型筛选和本机收藏。鼠标悬停可静音试看：素材上播放当前视频，库和批量设置使用内置样片。</li>
+<li>调整预览窗口的键盘焦点和全屏切换。关闭预览后回到原入口，Esc 优先关闭已展开的选项。</li>
+<li>小窗口采用顶部导航。在任务中心查看最近一批导出的逐条结果。升级后首次使用需重新确认用户协议。</li></ul>
   </section>
   <section id="features" aria-labelledby="features-title">
     <div class="section-title"><h2 id="features-title">桌面版全部功能</h2><a href="./guide.html">查看使用指南 →</a></div>
     <div class="workflow">
       <article>
-        <h3>扫描素材，识别色彩模式</h3>
-        <p>多选或拖入 MP4、MOV，也可选择文件夹并包含子目录，切换列表或卡片视图。按色彩模式筛选和批量勾选，查看缩略图、拍摄曲线、文件路径和视频参数。</p>
+        <h3>整理 Log 素材，识别色彩模式</h3>
+        <p>选择或拖入一个或多个 MP4、MOV，也可选择文件夹，自行决定是否包含子目录。切换列表或卡片视图，按色彩模式筛选，查看缩略图、拍摄曲线、路径和视频参数。</p>
         <details><summary>可识别的 28 种色彩模式</summary>
           <p>D-Log、D-Log2、D-Log M、S-Log、S-Log2、S-Log3、Canon Log、Canon Log 2、Canon Log 3、V-Log、V-Log L、F-Log、F-Log2、F-Log2 C、N-Log、Apple Log、Apple Log 2、ARRI LogC、ARRI LogC3、ARRI LogC4、Log3G10、Log3G12、Blackmagic Film、Blackmagic Film Gen 5、GP-Log、L-Log、OM-Log400、I-Log。</p>
           <p>识别依赖文件内的元数据。未识别的素材仍可预览、指定 LUT 和导出。也可重新读取缩略图或打开素材所在目录。</p>
@@ -96,26 +104,23 @@
         <details><summary>编码与输出规格</summary><p>支持 H.264、H.265、MPEG-4 和 ProRes（仅 MOV）。可选 720p、1080p、2160p，24、25、30、50、60 fps 及 23.976、29.97、59.94 fps。可选 8 位或 10 位 4:2:0，实际可用组合取决于编码器。</p><p>音轨可直接复制、转为 AAC 或移除。可一键恢复原片参数。</p></details>
       </article>
       <article>
-        <h3>单条或批量转码</h3>
-        <p>将视频转为 MP4 或 MOV，不应用 LUT。音频文件或视频的第一条音轨可转为 M4A、FLAC 或 WAV。</p>
+        <h3>视频转码，转换格式不套用 LUT</h3>
+        <p>单条或批量转为 MP4、MOV，按需要选择编码、帧率和画面高度。普通转码不应用素材关联的 LUT，也不会清除关联。</p>
+        <p class="example"><code>clip.MOV</code> → <code>clip_video.mp4</code></p>
+        <a href="./guide.html#video">查看视频转码步骤 →</a>
       </article>
       <article>
-        <h3>并行处理，查看每条任务的结果</h3>
-        <p>同时导出 1 至 8 个任务，自动尝试 GPU 加速或指定只用 CPU。在同一列表逐条查看进度、编码方式和结果。可随时停止，已完成的文件会保留。</p>
+        <h3>音频转码，提取视频音轨</h3>
+        <p>选择音频文件，或从视频中提取第一条音轨。单条或批量输出 M4A、FLAC 或 WAV，可调整采样率和 M4A 的 AAC 码率。</p>
+        <p class="example"><code>clip.MOV</code> → <code>clip_audio.wav</code></p>
+        <a href="./guide.html#audio">查看音频转码步骤 →</a>
+      </article>
+      <article>
+        <h3>任务中心，逐条查看导出结果</h3>
+        <p>同时导出 1 至 8 个任务，自动尝试 GPU 加速或指定只用 CPU。在任务中心查看最近一批的进度、编码方式和结果。可随时停止，已完成的文件会保留。</p>
         <details><summary>硬件加速与媒体工具</summary><p>根据设备、驱动和输出格式尝试硬件编解码和 OpenCL 加速应用 LUT，不可用时回退到软件处理。桌面版自带 FFmpeg 和 ffprobe，可查看版本、指定其他程序路径并重新检测。</p></details>
       </article>
     </div>
-  </section>
-  <section id="changes" aria-label="本版更新">
-    <h2>v0.5.0 更新</h2>
-    <ul>
-      <li>工作区底部新增「检查更新」，点击后由浏览器在官网比较版本。工具箱不会自动联网、下载或安装更新。</li>
-      <li>Windows 安装版支持原位升级和修复。升级后首次使用需重新确认用户协议。</li>
-      <li>桌面导出按目标格式试编码，核对位深和色彩采样。硬件编码可用时，兼容的 H.264 和 H.265 素材还会尝试硬件解码。</li>
-      <li>同批任务共享硬件探测结果。降低帧率时，先筛选要保留的帧，再应用 LUT。</li>
-      <li>H.264 和 H.265 软件编码新增「较快」和「很快」选项，默认设置不变。同码率下，更快的档位可能损失画面细节。</li>
-      <li>导出时可查看解码、应用 LUT 和编码的处理路径，以及实际速度、预计剩余时间和硬件回退提示。</li>
-    </ul>
   </section>
   <section id="downloads">
     <div class="section-title"><h2>选择桌面版本</h2><span>v0.5.0</span></div>
@@ -147,7 +152,7 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</pre>
     </details>
   </section>
   <section class="details-grid">
-    <article id="technology"><h2>技术栈</h2><p>工具箱使用 Go 开发，桌面界面采用 MyGo。视频预览使用系统解码器，ffprobe 读取素材参数，FFmpeg 负责应用 LUT 和导出视频。</p><a href="./open-source.html">第三方组件及许可 →</a></article>
+    <article id="technology"><h2>技术栈</h2><p>工具箱使用 Go 开发，桌面界面采用 MyGo。视频预览使用系统解码器，ffprobe 读取素材参数，FFmpeg 负责应用 LUT、视频转码和音频转码。</p><a href="./open-source.html">第三方组件及许可 →</a></article>
     <article><h2>作者声明</h2><p>本软件由个人独立开发，所有功能免费，无广告、无付费解锁。赞赏完全自愿，不附带额外权益。工具箱自研部分的源代码暂不公开，待取得计算机软件著作权登记证书后再公开。第三方组件遵循各自许可证。</p></article>
   </section>
   <section id="support" aria-labelledby="support-title">
