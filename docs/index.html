@@ -12,7 +12,7 @@
   <nav aria-label="主导航"><a href="#features">全部功能</a><a href="#changes">本版更新</a><a href="./guide.html">使用指南</a><a href="#downloads">下载</a></nav>
 </header>
 <main>
-  <section id="update-result" data-release="v0.5.0" aria-live="polite" hidden>
+  <section id="update-result" data-release="v0.6.0" aria-live="polite" hidden>
     <div>
       <h2></h2>
       <p></p>
@@ -57,19 +57,19 @@
   </script>
   <section class="intro">
     <div><h1>柒蓝视频工具箱</h1>
-      <p>整理 Log 素材，悬停试看 LUT 效果，同帧对比后导出副本。也能单条或批量转码视频、提取音轨和转换音频。素材在本机处理，不必上传。</p>
-      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.5.0 ↓</a><a href="#changes">查看本版更新</a></div>
+      <p>一次导入，各工具自动筛选素材。整理 Log 素材，同帧对比并应用 LUT，或单条、批量转码视频和音频。素材在本机处理，不必上传。</p>
+      <div class="actions"><a class="primary" href="#downloads">下载桌面版 v0.6.0 ↓</a><a href="#changes">查看本版更新</a></div>
       <p class="backup">操作前，请先备份原始文件。</p>
     </div>
     <figure><img src="./workspace.webp" alt="应用 LUT 工作区，左侧为功能导航，中间为素材列表，右侧为批量设置" width="1278" height="785"><figcaption>素材工作区 · 列表视图</figcaption></figure>
   </section>
   <section id="changes" aria-labelledby="changes-title">
-    <div class="section-title"><h2 id="changes-title">v0.5.0 更新</h2><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.5.0">完整发布说明 ↗</a></div>
-    <ul><li>新增「视频转码」和「音频转码」。单条或批量生成 MP4、MOV 视频，或将音频文件和视频第一条音轨转为 M4A、FLAC、WAV。普通转码不套用 LUT。</li>
-<li>工作区支持多选文件、选择文件夹或拖入素材。追加时按路径去重，刷新仅检查列表内素材，移除不会删除磁盘文件。</li>
-<li>LUT 库改为独立页面，支持效果缩略图、搜索、类型筛选和本机收藏。鼠标悬停可静音试看：素材上播放当前视频，库和批量设置使用内置样片。</li>
-<li>调整预览窗口的键盘焦点和全屏切换。关闭预览后回到原入口，Esc 优先关闭已展开的选项。</li>
-<li>小窗口采用顶部导航。在任务中心查看最近一批导出的逐条结果。升级后首次使用需重新确认用户协议。</li></ul>
+    <div class="section-title"><h2 id="changes-title">v0.6.0 更新</h2><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.6.0">完整发布说明 ↗</a></div>
+    <ul><li>新增「全部素材」。文件只需导入一次，各工具自动筛选可用素材。音频转码会列出有声视频，跳过无声视频。</li>
+<li>各工具独立保留本次使用的勾选、排序和输出目录。单条改名、复制、应用 LUT 导出和转码可直接点行内按钮，不必改变整批勾选。</li>
+<li>可单条移除、移除选中项或清空素材池，支持撤销最近一次移除。移除对所有工具生效，不删除原文件。</li>
+<li>视频转码增加 MKV、WebM、AVI 等选项，音频转码增加 MP3、AAC、OGG 等选项。最多可选 11 种视频和 12 种音频输出，实际选项取决于本机编码器。普通转码不应用 LUT。</li>
+<li>缩短小窗口工具栏，批量执行按钮固定在操作区底部。升级后首次使用需重新确认用户协议。</li></ul>
   </section>
   <section id="features" aria-labelledby="features-title">
     <div class="section-title"><h2 id="features-title">桌面版全部功能</h2><a href="./guide.html">查看使用指南 →</a></div>
@@ -105,13 +105,13 @@
       </article>
       <article>
         <h3>视频转码，转换格式不套用 LUT</h3>
-        <p>单条或批量转为 MP4、MOV，按需要选择编码、帧率和画面高度。普通转码不应用素材关联的 LUT，也不会清除关联。</p>
+        <p>单条或批量转为 MP4、MOV、MKV、WebM 等格式，按需要选择编码、帧率和画面高度。普通转码不应用素材关联的 LUT，也不会清除关联。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip_video.mp4</code></p>
         <a href="./guide.html#video">查看视频转码步骤 →</a>
       </article>
       <article>
         <h3>音频转码，提取视频音轨</h3>
-        <p>选择音频文件，或从视频中提取第一条音轨。单条或批量输出 M4A、FLAC 或 WAV，可调整采样率和 M4A 的 AAC 码率。</p>
+        <p>自动列出音频文件和有声视频。单条或批量转为 MP3、M4A、WAV、FLAC 等格式，视频只提取第一条音轨。可调整采样率，部分格式可选码率。</p>
         <p class="example"><code>clip.MOV</code> → <code>clip_audio.wav</code></p>
         <a href="./guide.html#audio">查看音频转码步骤 →</a>
       </article>
@@ -123,25 +123,25 @@
     </div>
   </section>
   <section id="downloads">
-    <div class="section-title"><h2>选择桌面版本</h2><span>v0.5.0</span></div>
+    <div class="section-title"><h2>选择桌面版本</h2><span>v0.6.0</span></div>
     <p>Windows 可安装或解压使用。Mac 请在「关于本机」查看芯片类型。Linux 支持 AMD64 和 ARM64，预览需要 GTK、GStreamer 及相应解码插件。</p>
-    <ul class="downloads"><li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-Windows-x64-setup.exe"><strong>Windows x64 安装版</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#windows-setup" aria-label="Windows x64 安装版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-Windows-x64-portable.zip"><strong>Windows x64 便携版</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#windows-portable" aria-label="Windows x64 便携版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-macOS-arm64.zip"><strong>macOS Apple 芯片</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#mac-arm64" aria-label="macOS Apple 芯片 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-macOS-amd64.zip"><strong>macOS Intel</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#mac-amd64" aria-label="macOS Intel 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-Linux-arm64.zip"><strong>Linux ARM64 便携版</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#linux-arm64" aria-label="Linux ARM64 便携版 检测报告">检测报告</a></li>
-<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.5.0/Qilan-Linux-amd64.zip"><strong>Linux x86-64 便携版</strong><span>下载</span></a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html#linux-amd64" aria-label="Linux x86-64 便携版 检测报告">检测报告</a></li></ul>
-    <p class="links"><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.5.0">本版发布说明 ↗</a><a href="./guide.html#access">安装与权限问题</a><a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/SHA256SUMS.txt" download>SHA-256 校验清单</a></p>
+    <ul class="downloads"><li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-setup.exe"><strong>Windows x64 安装版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-setup" aria-label="Windows x64 安装版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Windows-x64-portable.zip"><strong>Windows x64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#windows-portable" aria-label="Windows x64 便携版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-arm64.zip"><strong>macOS Apple 芯片</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-arm64" aria-label="macOS Apple 芯片 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-macOS-amd64.zip"><strong>macOS Intel</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#mac-amd64" aria-label="macOS Intel 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-arm64.zip"><strong>Linux ARM64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-arm64" aria-label="Linux ARM64 便携版 检测报告">检测报告</a></li>
+<li><a href="https://github.com/os7blue/qilan-video-tool/releases/download/v0.6.0/Qilan-Linux-amd64.zip"><strong>Linux x86-64 便携版</strong><span>下载</span></a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html#linux-amd64" aria-label="Linux x86-64 便携版 检测报告">检测报告</a></li></ul>
+    <p class="links"><a href="https://github.com/os7blue/qilan-video-tool/releases/tag/v0.6.0">本版发布说明 ↗</a><a href="./guide.html#access">安装与权限问题</a><a href="./releases/e262fecce093d909263912745289d0ce7a20599d/SHA256SUMS.txt" download>SHA-256 校验清单</a></p>
     <p>Windows 安装版和便携版均未做 Authenticode 签名，首次运行可能出现 SmartScreen 提醒。macOS 两个版本使用临时签名，未经 Apple 公证，首次打开可能受到系统限制。</p>
     <details class="verification" id="scan-method" open><summary>我们如何检测发行文件</summary>
       <p>我们用 SHA-256 匹配 VirusTotal 报告，分别核对六个下载包、Windows 两版共用的主程序及安装版卸载器。整包结果不能代替包内程序的结果。检测不涉及你的素材或 LUT。</p>
       <p><strong>发布门槛：</strong>每个文件至少有 90% 的有效厂商未报风险，且没有明确威胁。同一厂商只计一票，任一引擎报恶意或可疑就算风险票。超时、失败和不支持的结果不计入分母。</p>
       <p><strong>机器学习告警：</strong>在同一文件的同一份报告中，至少 3 家不同的有效厂商报出同一完整标签，就判为威胁。不同标签不相加，不足 3 家仍计风险票。其他明确威胁证据也会阻止发布。</p>
-      <p>核对后没有明确威胁的告警会披露，可在发布后跟进。通过不代表告警已确认为误报。<a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/checks.html">查看各文件的检测结果和校验值</a></p>
+      <p>核对后没有明确威胁的告警会披露，可在发布后跟进。通过不代表告警已确认为误报。<a href="./releases/e262fecce093d909263912745289d0ce7a20599d/checks.html">查看各文件的检测结果和校验值</a></p>
       <p><strong>请自行判断风险。</strong>第三方检测是发布者自愿提供的额外参考，不构成持续检测的承诺或安全保证。下载、安装和运行前，请结合文件来源、校验结果和设备安全提示作出决定。</p>
     </details>
     <details class="verification"><summary>用作者公钥验证下载文件</summary>
-      <p>下载本版本的 <a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/os7blue-release.asc">作者公钥</a>、<a href="./releases/f8af736751507b641e1184bc63f03f96949e6967/SHA256SUMS.txt.asc">GPG 分离签名</a>和上面的 SHA-256 清单。首次使用时，请与此前保存或从另一可信渠道取得的完整指纹核对。</p>
+      <p>下载本版本的 <a href="./releases/e262fecce093d909263912745289d0ce7a20599d/os7blue-release.asc">作者公钥</a>、<a href="./releases/e262fecce093d909263912745289d0ce7a20599d/SHA256SUMS.txt.asc">GPG 分离签名</a>和上面的 SHA-256 清单。首次使用时，请与此前保存或从另一可信渠道取得的完整指纹核对。</p>
       <p>os7blue 发布公钥指纹 <code>6248172C55BDE78BC880436C01BC9896EEC7AC35</code></p>
       <p>安装 GnuPG 后，在下载目录查看公钥指纹。核对一致后导入公钥并验证清单。</p>
       <pre>gpg --show-keys --fingerprint os7blue-release.asc
